@@ -3,7 +3,7 @@
 - 接续时先读 [当前界面与 SWT 计划](SWT-RENDERING-PLAN.md)、[上一轮扩展计划](BIGLYBT-WEBUI-PLAN.md)、[原移植计划](PLAN.md) 和 [限制记录](feature-not-available.md)。用户已授权在 `feature/swt-offscreen-webp` 开始迭代实现，独立任务可以并行。以验证记录区分计划、实现和实测范围。
 - **原版 qBittorrent WebUI 与 BiglyBT 内容必须共存，原版始终排在 BiglyBT 前面。** 所有并列入口、侧栏分组、菜单、页签和状态项都按此顺序。左栏首先保留原有状态、分类、标签、Tracker 及其操作，然后追加 BiglyBT 树。动态注册、重载、返回普通页及窄屏也不得挤掉、移除或遮盖原有内容。原版入口、筛选状态和右键操作都要保留。仅“设置 → 高级”中明确不适用的项目沿用既有例外。
 - **仅“控制 BiglyBT”页隐藏 WebUI 自己的顶栏、左栏、右栏和底栏**，让出整个视口。完整转发 BiglyBT 主窗口（含菜单、工具栏、导航、内容和状态栏）及全部可确认归属的其他窗口，包括进入前已开和后来打开的窗口。保留退出控制和窗口切换入口。普通页面继续保留各栏、原版优先次序、选中项和折叠状态。进入控制页时禁止移除、搬走或复制原有控件。
-- 使用 Gradle Wrapper 构建，项目 group 和 Java 包名为 `com.ghostchu.biglybtplug.qbtwebui`。插件 ID 保持 `qbtwebui`。`gradlew.bat clean build` 生成 `build/libs/qbtwebui_0.1.0.jar`。
+- 使用 Gradle Wrapper 构建，项目 group 和 Java 包名为 `com.ghostchu.biglybtplug.qbtwebui`。插件 ID 保持 `qbtwebui`。`gradlew.bat clean build` 生成 `build/libs/qbtwebui_<版本>.jar`。文件名和包内 `plugin.version` 共用含 UTC 时间的版本号，避免热安装覆盖已经加载的同名包。
 - 普通页顶栏「BiglyBT」优先显示主窗口真实菜单。宿主插件视图按它实际注册的位置进入。完整控制不可用时保留网页与 PIF 菜单。侧栏、底栏右键直接展示命令，去掉人为增加的「宿主菜单」中间层。切换视图后核对宿主实际选中项，再验证退出后立即选择下一项。
 - 设置项的标签、后缀、只读说明和通知正文按受限链接与文本渲染，输入值保持原样。底栏通知单击就地打开，关闭时不清除未读，右键可打开原生通知窗口。
 - 所有转发菜单同步宿主提供的图标、文字、快捷键提示、勾选、单选、可用性及层级，打开期间检查动态变化。禁用的项目不可操作，执行前服务端再次核对，不能用猜测的图标填充宿主原本的空项。

@@ -6,7 +6,19 @@ plugins {
 group = 'com.ghostchu.biglybtplug.qbtwebui'
 def pluginInfo = new Properties()
 file('src/main/resources/plugin.properties').withInputStream { pluginInfo.load(it) }
-version = pluginInfo.getProperty('plugin.version')
+// BiglyBT reloads by versioned JAR URL. Reusing a loaded URL can leave
+// the JVM reading a replacement archive through the old ZIP directory.
+def buildStamp = new Date().format('yyyyMMdd.HHmmss', TimeZone.getTimeZone('UTC'))
+version = "${pluginInfo.getProperty('plugin.version')}.${buildStamp}"
+def pluginVersion = version.toString()
+def pluginFileName = "${pluginInfo.getProperty('plugin.id')}_${pluginVersion}.jar"
+
+tasks.named('processResources') {
+    inputs.property('pluginVersion', pluginVersion)
+    filesMatching('plugin.properties') {
+        filter { line -> line.startsWith('plugin.version=') ? "plugin.version=${pluginVersion}" : line }
+    }
+}
 
 repositories {
     mavenCentral()
@@ -36,7 +48,7 @@ tasks.named('jar') {
 }
 
 tasks.named('shadowJar') {
-    archiveFileName = "${pluginInfo.getProperty('plugin.id')}_${project.version}.jar"
+    archiveFileName = pluginFileName
     exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA',
             'module-info.class', 'META-INF/versions/*/module-info.class'
     relocate 'com.google.gson', "${project.group}.lib.gson"
@@ -61,6 +73,10 @@ tasks.register('verifyPlugin') {
         new java.util.zip.ZipFile(pluginArchive.get().asFile).withCloseable { jar ->
             def metadata = new Properties()
             jar.getInputStream(jar.getEntry('plugin.properties')).withCloseable { metadata.load(it) }
+            if (metadata.getProperty('plugin.version') != pluginVersion ||
+                    "${metadata.getProperty('plugin.id')}_${pluginVersion}.jar" != pluginArchive.get().asFile.name) {
+                throw new GradleException('The JAR name and plugin.properties must agree for BiglyBT installation')
+            }
             def entry = metadata.getProperty('plugin.class').replace('.', '/')
             def messages = metadata.getProperty('plugin.langfile').replace('.', '/')
             if (entry != "${packagePath}/WebPlugin" || messages != "${packagePath}/Messages") {

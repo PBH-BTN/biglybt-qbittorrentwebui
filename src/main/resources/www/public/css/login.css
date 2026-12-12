@@ -1,54 +1,92 @@
+:root {
+    color-scheme: light dark;
+    --ink: #1c2b3e;
+    --line: #b9c5d4;
+    --surface: #fff;
+    --page: #f6f8fb;
+    --action: #356aad;
+    --error: #ae252a;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ink: #edf1f8;
+        --line: #526078;
+        --surface: #252d3b;
+        --page: #171d27;
+        --error: #ff959a;
+    }
+}
+
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 12px;
-    line-height: 18px;
     margin: 0;
-    text-align: left;
-}
-
-.col {
-    display: inline-block;
-    vertical-align: middle;
-}
-
-.row {
-    margin-bottom: 5px;
+    background-color: var(--page);
+    color: var(--ink);
+    font: 14px/1.5 system-ui, sans-serif;
 }
 
 #main {
-    align-items: center;
-    display: flex;
-    flex-direction: column;
-    margin-left: auto;
-    margin-right: auto;
-    padding-top: 5em;
+    width: min(20rem, 88vw);
+    margin: 0 auto;
+    padding: clamp(1.25rem, 12vh, 8rem) 0 1.25rem;
+}
+
+#logo {
     text-align: center;
 }
 
-.login-input {
+#logo img {
+    display: block;
+    width: 88px;
+    height: 92px;
+    margin: 0 auto;
+}
+
+#main h1 {
+    margin: .75rem auto 1.5rem;
+    font-size: 1.5rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+.row {
+    margin-top: 1rem;
+}
+
+.login-input, #loginButton {
     box-sizing: border-box;
-    font-size: 1rem;
-    margin: 0.5rem 0;
-    padding: 0.5rem;
     width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: inherit;
+    padding: .575rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    margin-top: .35rem;
+    background-color: var(--surface);
 }
 
-#formplace {
-    padding: 10px;
-    text-align: left;
-}
-
-#error_msg {
-    color: #ff0000;
-    white-space: pre;
+.login-input:focus, #loginButton:focus-visible {
+    outline: 2px solid #5586c5;
+    outline-offset: 2px;
 }
 
 #loginButton {
-    font-size: 1rem;
-    padding: 0.5rem;
-    width: 100%;
+    cursor: pointer;
+    background-color: var(--action);
+    border-color: var(--action);
+    color: white;
+    font-weight: 600;
 }
 
-#logo img {
-    height: 11em;
+#loginButton:hover {
+    background-color: #29578f;
+}
+
+#error_msg {
+    color: var(--error);
+    margin-top: 1rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }

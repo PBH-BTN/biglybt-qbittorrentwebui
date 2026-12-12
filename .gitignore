@@ -1,10 +1,46 @@
-# Local reference checkouts of BiglyBT and qBittorrent
+# Upstream checkouts, host dependencies and isolated test profiles
 /.upstream/
 /.deps/
-/target/
-/.idea/
-*.iml
 /.verification/
-__pycache__/
-*.pyc
+
+# Gradle and local distribution builds
+/.gradle/
+/build/
 /dist/
+/target/
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Editor and machine-local files
+/.idea/
+/.vscode/
+/.settings/
+/.classpath
+/.project
+/out/
+/bin/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local settings and credentials
+local.properties
+.env
+.env.*
+!.env.example
+*.jks
+*.p12
+*.pfx
+*.key
+*.pem
+
+# Test tooling and runtime diagnostics
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.log
+*.hprof
+hs_err_pid*
+replay_pid*

@@ -1,0 +1,114 @@
+#aboutpage .aboutTabContent {
+    padding: .5rem;
+    color: var(--color-text-default);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+#aboutpage .aboutTabContent p {
+    margin: .55rem 0;
+}
+
+#aboutpage .aboutTabContent a {
+    color: var(--color-text-blue);
+    text-underline-offset: .15em;
+}
+
+#aboutpage .bb-about-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+#aboutpage .bb-about-header h3 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+#aboutpage .bb-about-header img {
+    flex: none;
+    width: 64px;
+    height: 67px;
+}
+
+#aboutpage .bb-about-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    margin: .7rem 0 1rem;
+}
+
+#aboutpage .bb-about-credit {
+    border-top: 1px solid var(--color-border-default);
+    padding-top: .75rem;
+}
+
+#aboutpage .bb-about-credit small {
+    display: block;
+    font-size: .95em;
+    margin-top: .2rem;
+}
+
+#aboutpage .bb-about-upstream,
+#aboutpage .aboutTabContent section + section {
+    margin-top: .85rem;
+    padding-top: .85rem;
+    border-top: 1px solid var(--color-border-default);
+}
+
+#aboutpage .aboutTabContent section h3 {
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+#aboutpage .aboutTabContent section p {
+    margin: .25rem 0;
+}
+
+#aboutpage .aboutTabContent summary {
+    color: var(--color-text-blue);
+    padding-block: .15rem;
+    cursor: pointer;
+}
+
+#aboutpage .aboutTabContent summary:hover {
+    text-decoration: underline;
+}
+
+#aboutpage .aboutTabContent pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: .95em/1.5 monospace;
+    margin: .5rem 0;
+}
+
+#aboutpage .bb-about-runtime {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+#aboutpage .bb-about-runtime td, #aboutpage .bb-about-runtime th {
+    padding: .28rem 0;
+    text-align: start;
+    vertical-align: top;
+}
+
+#aboutpage .bb-about-runtime th {
+    width: 30%;
+    padding-inline-end: 1rem;
+    font-weight: 600;
+}
+
+#aboutpage .bb-about-runtime tbody + tbody {
+    border-top: 1px solid var(--color-border-default);
+}
+
+#aboutpage .bb-about-runtime tbody + tbody tr:first-child > * {
+    padding-top: .65rem;
+}
+
+#aboutpage .bb-about-runtime tbody:first-child tr:last-child > * {
+    padding-bottom: .65rem;
+}

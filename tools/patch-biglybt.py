@@ -25,18 +25,29 @@ copyfile(TOOLS / "biglybt/biglybt.css", UI / "css/biglybt.css")
 
 patch("index.html", "</head>", '    <link rel="stylesheet" href="css/biglybt.css?v=${CACHEID}">\n'
       + "".join('    <script defer src="scripts/' + name + '?v=${CACHEID}"></script>\n' for name in scripts))
-patch("index.html", '''                    <li>
-                        <a class="returnFalse">QBT_TR(Help)''',
-      '''                    <li><a id="biglybtMenu" role="button" tabindex="0" aria-haspopup="menu">BiglyBT</a></li>
-''')
+for module in ("biglybt-access", "biglybt-desktop", "biglybt-navigation"):
+    for folder, extension in (("scripts", "js"), ("css", "css")):
+        file = module + "." + extension
+        copyfile(TOOLS / "biglybt" / file, UI / folder / file)
+    patch("index.html", "</head>", '    <link rel="stylesheet" href="css/' + module + '.css?v=${CACHEID}">\n'
+          + '    <script defer src="scripts/' + module + '.js?v=${CACHEID}"></script>\n')
+patch("scripts/prop-trackers.js", "            updateData: updateData,",
+      "            selectedTrackers: () => torrentTrackersTable.selectedRowsIds().slice(),\n")
+# On both upgrades and fresh imports keep qBittorrent's entire menu before the extension.
+def append_menu(page, marker, end, entry):
+    page = page.replace(entry, "")
+    offset = page.index(end, page.index(marker))
+    return page[:offset] + entry + page[offset:]
+
+
+page = (UI / "index.html").read_text(encoding="utf-8")
+page = append_menu(page, 'id="aboutLink"', '\n                </ul>',
+                   '\n                    <li><a id="biglybtMenu" role="button" tabindex="0" aria-haspopup="menu">BiglyBT</a></li>')
 for menu, scope in [("torrentsTableMenu", "download"), ("torrentFilesMenu", "file"), ("torrentPeersMenu", "peer")]:
-    page = (UI / "index.html").read_text(encoding="utf-8")
     marker = f'    <ul id="{menu}" class="contextMenu">'
-    # Keep the entry within reach on short screens, before qBt's first separator.
-    first_group = page[page.index(marker):].split('        <li class="separator"', 1)[0]
-    patch("index.html", first_group,
-          f'''        <li class="separator"><a class="arrow-right" href="#biglybt-{scope}" data-bigly-scope="{scope}" aria-haspopup="menu"><img src="images/network-server.svg" alt=""> BiglyBT</a></li>
-''', after=True)
+    page = append_menu(page, marker, '\n    </ul>',
+          f'\n        <li class="separator"><a class="arrow-right" href="#biglybt-{scope}" data-bigly-scope="{scope}" aria-haspopup="menu"><img src="images/network-server.svg" alt=""> BiglyBT</a></li>')
+(UI / "index.html").write_bytes(page.encode("utf-8"))
 
 # These two tables live in closures. Export only their selected ids, preserving
 # qBittorrent's peer keys and expanding selected folders to real file indices.

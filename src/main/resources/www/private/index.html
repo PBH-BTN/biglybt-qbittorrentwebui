@@ -5,14 +5,13 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=10">
-    <meta name="application-name" content="qBittorrent">
-    <meta name="description" content="qBittorrent WebUI">
+    <meta name="application-name" content="BiglyBT">
+    <meta name="description" content="BiglyBT WebUI">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>qBittorrent WebUI</title>
+    <title>BiglyBT WebUI</title>
 
-    <link rel="icon" type="image/png" href="images/qbittorrent32.png" sizes="32x32">
-    <link rel="icon" type="image/svg+xml" href="images/qbittorrent-tray.svg" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="images/biglybt.svg" sizes="any">
     <link rel="stylesheet" type="text/css" href="css/dynamicTable.css?v=${CACHEID}">
     <link rel="stylesheet" type="text/css" href="css/style.css?v=${CACHEID}">
     <link rel="stylesheet" type="text/css" href="css/Core.css?v=${CACHEID}">
@@ -49,6 +48,13 @@
     <script defer src="scripts/biglybt.js?v=${CACHEID}"></script>
     <script defer src="scripts/biglybt-settings.js?v=${CACHEID}"></script>
     <script defer src="scripts/biglybt-menus.js?v=${CACHEID}"></script>
+    <link rel="stylesheet" href="css/biglybt-access.css?v=${CACHEID}">
+    <script defer src="scripts/biglybt-access.js?v=${CACHEID}"></script>
+    <link rel="stylesheet" href="css/biglybt-desktop.css?v=${CACHEID}">
+    <script defer src="scripts/biglybt-desktop.js?v=${CACHEID}"></script>
+    <link rel="stylesheet" href="css/biglybt-navigation.css?v=${CACHEID}">
+    <script defer src="scripts/biglybt-navigation.js?v=${CACHEID}"></script>
+    <link rel="stylesheet" href="css/about.css?v=${CACHEID}">
 </head>
 
 <body>
@@ -73,7 +79,7 @@
                             </li>
                             <li><a id="downloadLink"><img class="MyMenuIcon" alt="QBT_TR(Add Torrent Link...)QBT_TR[CONTEXT=MainWindow]" src="images/insert-link.svg" width="16" height="16">QBT_TR(Add Torrent Link...)QBT_TR[CONTEXT=MainWindow]</a></li>
                             <li class="divider"><a id="logoutLink"><img class="MyMenuIcon" alt="QBT_TR(Logout)QBT_TR[CONTEXT=HttpServer]" src="images/system-log-out.svg" width="16" height="16">QBT_TR(Logout)QBT_TR[CONTEXT=HttpServer]</a></li>
-                            <li><a id="shutdownLink"><img class="MyMenuIcon" alt="QBT_TR(Exit qBittorrent)QBT_TR[CONTEXT=HttpServer]" src="images/application-exit.svg" width="16" height="16">QBT_TR(Exit qBittorrent)QBT_TR[CONTEXT=HttpServer]</a></li>
+                            <li><a id="shutdownLink"><img class="MyMenuIcon" alt="QBT_TR(Exit BiglyBT)QBT_TR[CONTEXT=BiglyWebUI]" src="images/application-exit.svg" width="16" height="16">QBT_TR(Exit BiglyBT)QBT_TR[CONTEXT=BiglyWebUI]</a></li>
                         </ul>
                     </li>
                     <li>
@@ -116,15 +122,15 @@
                             <li class="divider"><a id="registerMagnetHandlerLink"><img class="MyMenuIcon" src="images/torrent-magnet.svg" alt="QBT_TR(Register to handle magnet links...)QBT_TR[CONTEXT=HttpServer]" width="16" height="16">QBT_TR(Register to handle magnet links...)QBT_TR[CONTEXT=HttpServer]</a></li>
                         </ul>
                     </li>
-                    <li><a id="biglybtMenu" role="button" tabindex="0" aria-haspopup="menu">BiglyBT</a></li>
                     <li>
                         <a class="returnFalse">QBT_TR(Help)QBT_TR[CONTEXT=MainWindow]</a>
                         <ul>
-                            <li><a id="docsLink" target="_blank" href="https://wiki.qbittorrent.org/"><img class="MyMenuIcon" src="images/help-contents.svg" alt="QBT_TR(Documentation)QBT_TR[CONTEXT=MainWindow]" width="16" height="16">QBT_TR(Documentation)QBT_TR[CONTEXT=MainWindow]</a></li>
-                            <li class="divider"><a id="bugLink" target="_blank" href="https://www.qbittorrent.org/donate"><img class="MyMenuIcon" src="images/wallet-open.svg" alt="QBT_TR(Donate!)QBT_TR[CONTEXT=MainWindow]" width="16" height="16">QBT_TR(Donate!)QBT_TR[CONTEXT=MainWindow]</a></li>
-                            <li><a id="aboutLink"><img class="MyMenuIcon" src="images/help-about.svg" alt="QBT_TR(About)QBT_TR[CONTEXT=MainWindow]" width="16" height="16">QBT_TR(About)QBT_TR[CONTEXT=MainWindow]</a></li>
+                            <li><a id="docsLink" target="_blank" href="https://wiki.biglybt.com/"><img class="MyMenuIcon" src="images/help-contents.svg" alt="QBT_TR(Documentation)QBT_TR[CONTEXT=MainWindow]" width="16" height="16">QBT_TR(Documentation)QBT_TR[CONTEXT=MainWindow]</a></li>
+                            <li class="divider"><a id="bugLink" target="_blank" href="https://www.biglybt.com/donation/donate.php"><img class="MyMenuIcon" src="images/wallet-open.svg" alt="QBT_TR(Donate!)QBT_TR[CONTEXT=MainWindow]" width="16" height="16">QBT_TR(Donate!)QBT_TR[CONTEXT=MainWindow]</a></li>
+                            <li><a id="aboutLink"><img class="MyMenuIcon" src="images/biglybt.svg" alt="QBT_TR(About)QBT_TR[CONTEXT=MainWindow]" width="16" height="16">QBT_TR(About)QBT_TR[CONTEXT=MainWindow]</a></li>
                         </ul>
                     </li>
+                    <li><a id="biglybtMenu" role="button" tabindex="0" aria-haspopup="menu">BiglyBT</a></li>
                 </ul>
             </div>
             <div id="mochaToolbar">
@@ -185,7 +191,6 @@
         <li><a href="#start"><img src="images/torrent-start.svg" alt="QBT_TR(Start)QBT_TR[CONTEXT=TransferListWidget]"> QBT_TR(Start)QBT_TR[CONTEXT=TransferListWidget]</a></li>
         <li><a href="#stop"><img src="images/torrent-stop.svg" alt="QBT_TR(Stop)QBT_TR[CONTEXT=TransferListWidget]"> QBT_TR(Stop)QBT_TR[CONTEXT=TransferListWidget]</a></li>
         <li><a href="#forceStart"><img src="images/torrent-start-forced.svg" alt="QBT_TR(Force Start)QBT_TR[CONTEXT=TransferListWidget]"> QBT_TR(Force Start)QBT_TR[CONTEXT=TransferListWidget]</a></li>
-        <li class="separator"><a class="arrow-right" href="#biglybt-download" data-bigly-scope="download" aria-haspopup="menu"><img src="images/network-server.svg" alt=""> BiglyBT</a></li>
         <li class="separator"><a href="#delete"><img src="images/list-remove.svg" alt="QBT_TR(Remove)QBT_TR[CONTEXT=TransferListWidget]"> QBT_TR(Remove)QBT_TR[CONTEXT=TransferListWidget]</a></li>
         <li class="separator">
             <a href="#setLocation"><img src="images/set-location.svg" alt="QBT_TR(Set location...)QBT_TR[CONTEXT=TransferListWidget]"> QBT_TR(Set location...)QBT_TR[CONTEXT=TransferListWidget]</a>
@@ -239,6 +244,7 @@
         <li>
             <a href="#exportTorrent"><img src="images/edit-copy.svg" alt="QBT_TR(Export .torrent)QBT_TR[CONTEXT=TransferListWidget]"> QBT_TR(Export .torrent)QBT_TR[CONTEXT=TransferListWidget]</a>
         </li>
+        <li class="separator"><a class="arrow-right" href="#biglybt-download" data-bigly-scope="download" aria-haspopup="menu"><img src="images/network-server.svg" alt=""> BiglyBT</a></li>
     </ul>
     <ul id="statusesFilterMenu" class="contextMenu">
         <li><a href="#startTorrents"><img src="images/torrent-start.svg" alt="QBT_TR(Start torrents)QBT_TR[CONTEXT=StatusFilterWidget]">QBT_TR(Start torrents)QBT_TR[CONTEXT=StatusFilterWidget]</a></li>
@@ -284,8 +290,8 @@
     <ul id="torrentPeersMenu" class="contextMenu">
         <li><a href="#addPeer"><img src="images/peers-add.svg" alt="QBT_TR(Add peers...)QBT_TR[CONTEXT=PeerListWidget]"> QBT_TR(Add peers...)QBT_TR[CONTEXT=PeerListWidget]</a></li>
         <li><a href="#copyPeer" id="CopyPeerInfo"><img src="images/edit-copy.svg" alt="QBT_TR(Copy IP:port)QBT_TR[CONTEXT=PeerListWidget]"> QBT_TR(Copy IP:port)QBT_TR[CONTEXT=PeerListWidget]</a></li>
-        <li class="separator"><a class="arrow-right" href="#biglybt-peer" data-bigly-scope="peer" aria-haspopup="menu"><img src="images/network-server.svg" alt=""> BiglyBT</a></li>
         <li class="separator"><a href="#banPeer"><img src="images/peers-remove.svg" alt="QBT_TR(Ban peer permanently)QBT_TR[CONTEXT=PeerListWidget]"> QBT_TR(Ban peer permanently)QBT_TR[CONTEXT=PeerListWidget]</a></li>
+        <li class="separator"><a class="arrow-right" href="#biglybt-peer" data-bigly-scope="peer" aria-haspopup="menu"><img src="images/network-server.svg" alt=""> BiglyBT</a></li>
     </ul>
     <ul id="torrentWebseedsMenu" class="contextMenu">
         <li><a href="#AddWebSeeds"><img src="images/list-add.svg" alt="QBT_TR(Add web seeds...)QBT_TR[CONTEXT=PropertiesWidget]"> QBT_TR(Add web seeds...)QBT_TR[CONTEXT=PropertiesWidget]</a></li>
@@ -298,7 +304,6 @@
         <li><a href="#Download"><img src="images/download.svg" alt="QBT_TR(Download)QBT_TR[CONTEXT=PropertiesWidget]"> QBT_TR(Download)QBT_TR[CONTEXT=PropertiesWidget]</a></li>
         <li><a href="#CopyPath"><img src="images/edit-copy.svg" alt="QBT_TR(Copy path)QBT_TR[CONTEXT=PropertiesWidget]"> QBT_TR(Copy path)QBT_TR[CONTEXT=PropertiesWidget]</a></li>
         <li><a href="#CopyDownloadURL"><img src="images/edit-copy.svg" alt="QBT_TR(Copy download URL)QBT_TR[CONTEXT=PropertiesWidget]"> QBT_TR(Copy download URL)QBT_TR[CONTEXT=PropertiesWidget]</a></li>
-        <li class="separator"><a class="arrow-right" href="#biglybt-file" data-bigly-scope="file" aria-haspopup="menu"><img src="images/network-server.svg" alt=""> BiglyBT</a></li>
         <li class="separator">
             <a href="#FilePrio" class="arrow-right"><span style="display: inline-block; width: 16px;"></span> QBT_TR(Priority)QBT_TR[CONTEXT=PropertiesWidget]</a>
             <ul>
@@ -308,6 +313,7 @@
                 <li><a href="#FilePrioMaximum"><span style="display: inline-block; width: 16px;"></span> QBT_TR(Maximum)QBT_TR[CONTEXT=PropListDelegate]</a></li>
             </ul>
         </li>
+        <li class="separator"><a class="arrow-right" href="#biglybt-file" data-bigly-scope="file" aria-haspopup="menu"><img src="images/network-server.svg" alt=""> BiglyBT</a></li>
     </ul>
     <ul id="multiRenameFilesMenu" class="contextMenu">
         <li><a href="#ToggleSelection"><img src="images/edit-rename.svg" alt="QBT_TR(Toggle Selection)QBT_TR[CONTEXT=PropertiesWidget]"> QBT_TR(Toggle Selection)QBT_TR[CONTEXT=PropertiesWidget]</a></li>

@@ -1,0 +1,84 @@
+plugins {
+    id 'java'
+    id 'com.gradleup.shadow' version '9.3.1'
+}
+
+group = 'com.ghostchu.biglybtplug.qbtwebui'
+def pluginInfo = new Properties()
+file('src/main/resources/plugin.properties').withInputStream { pluginInfo.load(it) }
+version = pluginInfo.getProperty('plugin.version')
+
+repositories {
+    mavenCentral()
+}
+
+def hostJar = providers.gradleProperty('biglybt.jar').orElse('.deps/host.jar')
+def swtJar = providers.gradleProperty('swt.jar').orElse('.deps/swt.jar')
+
+dependencies {
+    compileOnly files(hostJar, swtJar)
+    implementation 'io.javalin:javalin:7.3.0'
+    implementation 'org.slf4j:slf4j-nop:2.0.20'
+    implementation 'com.google.code.gson:gson:2.13.2'
+    implementation 'org.eclipse.angus:jakarta.mail:2.0.3'
+    implementation 'org.eclipse.angus:angus-activation:2.0.2'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+// Only the self-contained plugin is installable. BiglyBT supplies its own
+// core and SWT classes, and can already have a different Gson on its classpath.
+tasks.named('jar') {
+    enabled = false
+}
+
+tasks.named('shadowJar') {
+    archiveFileName = "${pluginInfo.getProperty('plugin.id')}_${project.version}.jar"
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA',
+            'module-info.class', 'META-INF/versions/*/module-info.class'
+    relocate 'com.google.gson', "${project.group}.lib.gson"
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    filesMatching('META-INF/services/**') {
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    }
+    mergeServiceFiles()
+}
+
+tasks.named('assemble') {
+    dependsOn tasks.named('shadowJar')
+}
+
+def pluginArchive = tasks.named('shadowJar').flatMap { it.archiveFile }
+def packagePath = project.group.toString().replace('.', '/')
+tasks.register('verifyPlugin') {
+    group = 'verification'
+    description = 'Check the installable BiglyBT plugin and its bundled dependencies.'
+    inputs.file(pluginArchive)
+    doLast {
+        new java.util.zip.ZipFile(pluginArchive.get().asFile).withCloseable { jar ->
+            def metadata = new Properties()
+            jar.getInputStream(jar.getEntry('plugin.properties')).withCloseable { metadata.load(it) }
+            def entry = metadata.getProperty('plugin.class').replace('.', '/')
+            def messages = metadata.getProperty('plugin.langfile').replace('.', '/')
+            if (entry != "${packagePath}/WebPlugin" || messages != "${packagePath}/Messages") {
+                throw new GradleException('Plugin entry or message bundle does not match the Gradle group')
+            }
+            ["${entry}.class", "${messages}.properties", "${messages}_zh_CN.properties",
+             "${packagePath}/lib/gson/Gson.class", 'io/javalin/Javalin.class',
+             'www/public/index.html', 'www/private/index.html', 'META-INF/qBittorrent-COPYING'].each { path ->
+                if (!jar.getEntry(path)) throw new GradleException("Missing plugin entry ${path}")
+            }
+            if (jar.entries().any { it.name.startsWith('com/biglybt/') ||
+                    it.name.startsWith('org/eclipse/swt/') || it.name.startsWith('com/google/gson/') }) {
+                throw new GradleException('Host classes or unrelocated Gson found in the plugin')
+            }
+        }
+    }
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('verifyPlugin')
+}

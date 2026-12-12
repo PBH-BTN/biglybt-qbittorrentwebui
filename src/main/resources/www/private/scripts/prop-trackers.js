@@ -33,6 +33,7 @@ window.qBittorrent.PropTrackers ??= (() => {
     const exports = () => {
         return {
             editTracker: editTrackerFN,
+            selectedTrackers: () => torrentTrackersTable.selectedRowsIds().slice(),
             updateData: updateData,
             clear: clear
         };

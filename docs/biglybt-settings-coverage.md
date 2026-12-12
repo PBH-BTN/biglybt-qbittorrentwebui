@@ -2,9 +2,21 @@
 
 [扩展计划](../BIGLYBT-WEBUI-PLAN.md) · [界面实测](images/host-settings-zh_CN.png) · [接口](biglybt-api.md) · [验证条件](verification.md)
 
+## 入口与帮助链接
+
+普通顶栏的「BiglyBT」优先显示主窗口的[真实菜单](biglybt-menus-coverage.md)。分隔线后保留「BiglyBT 设置」「窗口控制与渲染设置」「WebUI 首选项」。无图形界面或转发不可用时，从回退菜单的「工具」组进入设置。
+
+[好友设置](images/friends-zh.png)中的帮助链接直接显示在说明文字中。参数标签、后缀和只读信息可包含多个链接，独立超链接也可使用。链接在 WebUI 浏览器的新标签页中打开，不触发所在参数的编辑或保存。参数因依赖条件被禁用时，链接也不可操作。
+
+服务端保留用于搜索的纯文本，并按需返回 `labelParts`、`suffixParts` 或 `valueParts`。只把通过校验的 HTTP(S) 地址转换为可点击链接。说明中的换行会保留，`<none>` 等普通文本按字面显示。可编辑的文本即使含有链接标记也保持原值。字段结构见[帮助文字与链接](biglybt-api.md#帮助文字与链接)。
+
+`tools/check_settings_links.py` 在 29831 隔离宿主上分别通过中文、英文检查，每种语言扫描 52 个章节、785 个字段。验证涉及好友资料、网络帮助、同一标签内的多个链接、禁用联动、无效地址和可编辑的字面值。浏览器在本地拦截 Wiki 请求，核对新标签页地址和来源窗口隔离。该扫描包含测试模型和跳转项，与下方早期统计口径不同。
+
 ## 统计口径
 
 BiglyBT 4.2.0.0 隔离宿主的实际快照，读取时间为 2026-12-12。排除 `qbt.fixture` 测试模型及跳转到原有偏好窗口的 `qbtwebui` 入口。其余 **50 个章节** 包含 29 个核心章节、7 个桌面偏好章节和 14 个 PIF 插件章节。核心章节来自 [ConsoleConfigSections](https://github.com/BiglySoftware/BiglyBT/blob/2ac97fea02f128de391fa8456163d9d99a288009/uis/src/com/biglybt/ui/console/ConsoleConfigSections.java)。桌面偏好按 [ConfigView](https://github.com/BiglySoftware/BiglyBT/blob/2ac97fea02f128de391fa8456163d9d99a288009/uis/src/com/biglybt/ui/swt/views/ConfigView.java) 注册的普通值手工映射，只包含已选定的选项。
+
+插件的本机设置和网页“窗口控制与渲染设置”共用转发总开关、访问模式、空闲超时、背景、控制会话和撤销动作。上限仅可在本机提升。下述数量沿用先前的宿主配置快照，不计插件独立的转发设置。
 
 总计 **770 条控件描述**，其中 **570 个值控件** 在该快照中具备基础写入条件，另有 **4 个可触发按钮**。总数包括说明文字、链接、只读值和禁用控件。可写计数未扣除前端用户模式筛选与复选框的进一步约束。已逐章读取并对代表性控件进行写入验证，没有逐个改动全部宿主配置。宿主模式、操作系统、插件列表与当前状态都会影响计数。
 

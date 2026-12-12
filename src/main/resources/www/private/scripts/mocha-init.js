@@ -1403,8 +1403,8 @@ const initializeWindows = () => {
         const id = "aboutpage";
         new MochaUI.Window({
             id: id,
-            icon: "images/qbittorrent-tray.svg",
-            title: "QBT_TR(About qBittorrent)QBT_TR[CONTEXT=AboutDialog]",
+            icon: "images/biglybt.svg",
+            title: "QBT_TR(About BiglyBT)QBT_TR[CONTEXT=BiglyWebUI]",
             loadMethod: "xhr",
             contentURL: "views/about.html?v=${CACHEID}",
             require: {
@@ -1440,7 +1440,7 @@ const initializeWindows = () => {
         e.preventDefault();
         e.stopPropagation();
 
-        if (confirm("QBT_TR(Are you sure you want to quit qBittorrent?)QBT_TR[CONTEXT=MainWindow]")) {
+        if (confirm("QBT_TR(Are you sure you want to quit BiglyBT?)QBT_TR[CONTEXT=BiglyWebUI]")) {
             fetch("api/v2/app/shutdown", {
                     method: "POST"
                 })

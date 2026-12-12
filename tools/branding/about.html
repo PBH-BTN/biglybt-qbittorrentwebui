@@ -1,0 +1,116 @@
+<div id="aboutAboutContent" class="aboutTabContent">
+    <div class="bb-about-header">
+        <img src="images/biglybt.svg" width="64" height="67" alt="BiglyBT">
+        <div>
+            <h3>BiglyBT WebUI</h3>
+            <span id="biglybtVersion">BiglyBT</span>
+        </div>
+    </div>
+    <p>QBT_TR(BiglyBT is a free, open-source BitTorrent client.)QBT_TR[CONTEXT=BiglyWebUI]</p>
+    <div class="bb-about-links">
+        <a href="https://www.biglybt.com/" target="_blank" rel="noopener">QBT_TR(Website)QBT_TR[CONTEXT=BiglyWebUI]</a>
+        <a href="https://wiki.biglybt.com/" target="_blank" rel="noopener">QBT_TR(Documentation)QBT_TR[CONTEXT=MainWindow]</a>
+        <a href="https://bugs.biglybt.com/" target="_blank" rel="noopener">QBT_TR(Report a bug)QBT_TR[CONTEXT=BiglyWebUI]</a>
+        <a href="https://forums.biglybt.com/" target="_blank" rel="noopener">QBT_TR(Forums)QBT_TR[CONTEXT=BiglyWebUI]</a>
+    </div>
+    <div class="bb-about-credit">
+        QBT_TR(This WebUI is a modified version of the qBittorrent WebUI.)QBT_TR[CONTEXT=BiglyWebUI]
+        <small>Copyright © 2006-2026 <a href="https://www.qbittorrent.org/" target="_blank" rel="noopener">The qBittorrent project</a></small>
+    </div>
+</div>
+
+<div id="aboutAuthorContent" class="aboutTabContent invisible">
+    <section>
+        <h3>BiglyBT WebUI</h3>
+        <p>Ghost_chu · QBT_TR(WebUI port and Web API compatibility)QBT_TR[CONTEXT=BiglyWebUI]</p>
+    </section>
+    <section>
+        <h3>BiglyBT</h3>
+        <p><a href="https://www.fsf.org/blogs/licensing/the-licensing-and-compliance-lab-interviews-biglybt" target="_blank" rel="noopener">Parg · TuxPaper</a>
+            · <a href="https://github.com/BiglySoftware/BiglyBT/graphs/contributors" target="_blank" rel="noopener">QBT_TR(BiglyBT contributors)QBT_TR[CONTEXT=BiglyWebUI]</a></p>
+    </section>
+    <section>
+        <h3>qBittorrent WebUI</h3>
+        <p>QBT_TR(Original WebUI by the qBittorrent project and its contributors.)QBT_TR[CONTEXT=BiglyWebUI]</p>
+        <details>
+            <summary>QBT_TR(Upstream authors and credits)QBT_TR[CONTEXT=BiglyWebUI]</summary>
+            <pre>${QBT_AUTHORS}</pre>
+        </details>
+    </section>
+</div>
+
+<div id="aboutSpecialThanksContent" class="aboutTabContent invisible">
+    <h3>BiglyBT</h3>
+    <p>QBT_TR(Thank you to the BiglyBT and qBittorrent communities.)QBT_TR[CONTEXT=BiglyWebUI]</p>
+    <details class="bb-about-upstream">
+        <summary>qBittorrent · QBT_TR(Special Thanks)QBT_TR[CONTEXT=AboutDialog]</summary>
+    <!-- upstream:SpecialThanks -->
+    </details>
+</div>
+
+<div id="aboutTranslatorsContent" class="aboutTabContent invisible">
+    <h3>BiglyBT</h3>
+    <a href="https://crowdin.com/project/biglybt" target="_blank" rel="noopener">QBT_TR(Help translate BiglyBT)QBT_TR[CONTEXT=BiglyWebUI]</a>
+    <details class="bb-about-upstream">
+        <summary>qBittorrent · QBT_TR(Translators)QBT_TR[CONTEXT=AboutDialog]</summary>
+    <!-- upstream:Translators -->
+    </details>
+</div>
+
+<div id="aboutLicenseContent" class="aboutTabContent invisible">
+    <section>
+        <h3>BiglyBT</h3>
+        <p>QBT_TR(The BiglyBT core is distributed under GNU GPL v2 or later.)QBT_TR[CONTEXT=BiglyWebUI]
+            <a href="https://github.com/BiglySoftware/BiglyBT/blob/master/LICENSE" target="_blank" rel="noopener">QBT_TR(Project license)QBT_TR[CONTEXT=BiglyWebUI]</a></p>
+        <details>
+            <summary>GNU GPL v2 · QBT_TR(Full text)QBT_TR[CONTEXT=BiglyWebUI]</summary>
+            <pre>${GPL_V2}</pre>
+        </details>
+    </section>
+    <section>
+        <h3>qBittorrent WebUI</h3>
+        <p>QBT_TR(This WebUI is a modified version of the qBittorrent WebUI.)QBT_TR[CONTEXT=BiglyWebUI]
+            QBT_TR(Upstream source code is licensed under GNU GPL v2 or later. Some assets are licensed under GNU GPL v3 or later.)QBT_TR[CONTEXT=BiglyWebUI]</p>
+        <details>
+            <summary>QBT_TR(Upstream license notice and OpenSSL exception)QBT_TR[CONTEXT=BiglyWebUI]</summary>
+            <pre>${QBT_COPYING}</pre>
+        </details>
+        <details>
+            <summary>GNU GPL v3 · QBT_TR(Full text)QBT_TR[CONTEXT=BiglyWebUI]</summary>
+            <pre>${GPL_V3}</pre>
+        </details>
+    </section>
+</div>
+
+<div id="aboutSoftwareUsedContent" class="aboutTabContent invisible">
+    <table class="bb-about-runtime">
+        <tbody>
+            <tr><th scope="row">BiglyBT</th><td id="biglybtRuntime"></td></tr>
+            <tr><th scope="row">BiglyBT WebUI</th><td>${PLUGIN_VERSION}</td></tr>
+            <tr><th scope="row">Java</th><td id="biglybtJava"></td></tr>
+            <tr><th scope="row">QBT_TR(Platform)QBT_TR[CONTEXT=BiglyWebUI]</th><td id="biglybtPlatform"></td></tr>
+        </tbody>
+        <tbody>
+            <tr><th scope="row">QBT_TR(Web server)QBT_TR[CONTEXT=BiglyWebUI]</th><td>Javalin ${JAVALIN_VERSION} · Eclipse Jetty ${JETTY_VERSION}</td></tr>
+            <tr><th scope="row">JSON</th><td>Gson ${GSON_VERSION}</td></tr>
+            <tr><th scope="row">QBT_TR(Email)QBT_TR[CONTEXT=BiglyWebUI]</th><td>Eclipse Angus Mail ${MAIL_VERSION} · Activation ${ACTIVATION_VERSION}</td></tr>
+            <tr><th scope="row">QBT_TR(Web interface)QBT_TR[CONTEXT=BiglyWebUI]</th><td>MooTools <span id="biglybtMooTools"></span> · MochaUI</td></tr>
+            <tr><th scope="row">QBT_TR(Desktop forwarding)QBT_TR[CONTEXT=BiglyWebUI]</th><td>Eclipse SWT · WebP (VP8L)</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+    "use strict";
+
+    (() => {
+        const info = window.parent.qBittorrent.Cache.buildInfo.get();
+        if (info.biglybt) document.getElementById("biglybtVersion").textContent = `BiglyBT ${info.biglybt}`;
+        const platforms = { windows: "Windows", macos: "macOS", linux: "Linux" };
+        document.getElementById("biglybtRuntime").textContent = info.biglybt || "—";
+        document.getElementById("biglybtJava").textContent = info.java || "—";
+        document.getElementById("biglybtMooTools").textContent = window.MooTools?.version || "";
+        document.getElementById("biglybtPlatform").textContent =
+            [platforms[info.platform] || info.platform, info.bitness && `${info.bitness}-bit`].filter(Boolean).join(" · ") || "—";
+    })();
+</script>

@@ -3,7 +3,7 @@
 
 (() => {
     const bridge = window.qBittorrent.BiglyBT;
-    const { tr, el, button, icon, field, modal, ask, api, browseButton } = bridge;
+    const { tr, el, button, icon, field, modal, ask, api, browseButton, helpLink, helpText } = bridge;
     const modes = [tr("Beginner", "初级"), tr("Intermediate", "中级"), tr("Advanced", "高级")];
     const blank = tr("No matching settings", "没有匹配的设置");
     const search = (id, label) => {
@@ -31,6 +31,7 @@
             this.dialog = ui.dialog;
             this.dialog.id = "biglybtSettings";
             this.dialog.addEventListener("close", () => {
+                this.clearRows();
                 clearInterval(this.timer);
                 this.read?.abort();
                 this.stop?.abort();
@@ -123,7 +124,7 @@
                 || list.find(s => !s.client) || list[0];
             if (!selected) {
                 this.current = null;
-                this.rows.clear();
+                this.clearRows();
                 this.fields.replaceChildren();
                 this.heading.textContent = blank;
                 this.tree();
@@ -199,7 +200,7 @@
             this.current = section;
             if (!this.drafts.has(section.id)) this.drafts.set(section.id, new Map());
             this.layout = null;
-            this.rows.clear();
+            this.clearRows();
             this.filter.value = "";
             this.filter.disabled = !!section.client;
             this.apply.disabled = this.revert.disabled = true;
@@ -241,6 +242,11 @@
             }
         }
 
+        clearRows() {
+            for (const row of this.rows.values()) row.unmount?.();
+            this.rows.clear();
+        }
+
         render(parameters) {
             // A password has no readable value. A changed opaque parameter id
             // represents a new revision of the same server-side field.
@@ -261,7 +267,7 @@
             if (rebuilt) {
                 this.layout = layout;
                 const top = this.fields.scrollTop;
-                this.rows.clear();
+                this.clearRows();
                 this.fields.replaceChildren();
                 const groups = new Map([["", this.fields]]);
                 for (const p of parameters) {
@@ -299,7 +305,7 @@
         build(p) {
             const element = el("div", "bb-param");
             element.dataset.paramId = p.id;
-            const label = el("label", "bb-label", p.label);
+            const label = el("label", "bb-label", ...helpText(p, "label"));
             const editor = el("div", "bb-control");
             const row = { element, editor, p, write: () => {} };
             let control;
@@ -319,6 +325,9 @@
                 row.write = v => { control.value = v ?? ""; };
             };
             switch (p.type) {
+                case "swt":
+                    element.classList.add("bb-embedded");
+                    break;
                 case "boolean":
                     control = field("checkbox");
                     row.read = () => control.checked;
@@ -349,20 +358,19 @@
                     if (!p.button || p.button === p.label) label.textContent = "";
                     break;
                 case "link":
-                    if (/^https?:\/\//i.test(p.url || "")) {
-                        const link = el("a", "", p.button || p.label || p.url);
-                        link.href = p.url;
-                        link.target = "_blank";
-                        link.rel = "noopener noreferrer";
+                    if (p.url) {
+                        const link = helpLink(p.url, p.button || p.label || p.url);
                         if (p.label && p.button && p.label !== p.button) label.append(" ", link);
                         else label.replaceChildren(link);
-                        row.link = link;
                     }
                     break;
                 case "label": break;
                 default: {
                     const text = el("span", "bb-info");
-                    row.write = value => { text.textContent = readable(value); };
+                    row.write = value => {
+                        if (row.p.valueParts) text.replaceChildren(...helpText(row.p, "value"));
+                        else text.textContent = readable(value);
+                    };
                     editor.append(text);
                 }
             }
@@ -372,7 +380,7 @@
                 label.htmlFor = control.id;
                 editor.append(control);
                 if (row.browse) editor.append(row.browse);
-                if (p.suffix) editor.append(el("span", "bb-suffix", p.suffix));
+                if (p.suffix) editor.append(el("span", "bb-suffix", ...helpText(p, "suffix")));
                 if (row.read) control.addEventListener("input", () => this.edit(row));
             }
             if (["label", "link"].includes(p.type)) element.classList.add("bb-text-only");
@@ -442,15 +450,26 @@
                 const draft = this.changes.get(p.id);
                 const conflict = hasConflict(p, draft);
                 const available = this.enabled(p);
-                const matches = !query || normalized([p.group, p.label, p.hint, p.id, p.button].join(" ")).includes(query);
+                const matches = !query || normalized([p.group, p.label, p.hint, p.suffix, p.id, p.button,
+                    p.type === "info" ? p.value : ""].join(" ")).includes(query);
                 element.hidden = (p.mode ?? 0) > this.level || !matches;
+                if (p.type === "swt") {
+                    if (!window.qBittorrent.BiglyDesktop.forwarding) element.hidden = true;
+                    if (available && !element.hidden && !row.unmount)
+                        row.unmount = window.qBittorrent.BiglyDesktop.mount(row.editor,
+                            { scope: "parameter", section: this.current.id, id: p.id, label: p.label });
+                    if ((!available || element.hidden) && row.unmount) {
+                        row.unmount();
+                        row.unmount = null;
+                    }
+                }
                 if (!element.hidden) ++visible;
                 if (conflict) ++conflicts;
                 if (draft && !available) ++blocked;
                 const disabled = !available || !!draft?.reset;
                 if (control) control.disabled = disabled;
                 if (row.browse) row.browse.disabled = disabled;
-                if (row.link) row.link.inert = disabled;
+                for (const link of element.querySelectorAll("a")) link.inert = disabled;
                 row.reset.hidden = !row.read || (!p.resettable && !draft);
                 row.reset.disabled = !available && !draft;
                 row.reset.textContent = draft ? tr("Undo", "撤销") : tr("Reset", "重置");
@@ -548,4 +567,9 @@
         if (instance) instance.dialog.focus();
         else instance = new Editor();
     };
+    document.addEventListener("biglybt-forwarding-change", () => {
+        if (!instance?.current || instance.current.client) return;
+        instance.display();
+        if (!instance.busy && !instance.pending) instance.load(true);
+    });
 })();

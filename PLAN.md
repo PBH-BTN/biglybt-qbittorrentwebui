@@ -4,7 +4,7 @@
 
 原版移植已经过真实 BiglyBT 隔离宿主、浏览器及第三方客户端回归。上游进程的动态对照仍受限，已完成的证据见[验证记录](docs/verification.md)。接续开发时先阅读 [AGENTS.md](AGENTS.md)。
 
-当前新增工作按[BiglyBT 扩展计划](BIGLYBT-WEBUI-PLAN.md)实施，范围是设置、菜单、常见交互。完整独立视图、SWT 直接绘制和复杂桌面窗口不在这轮范围。扩展使用 `/api/biglybt/v1/`，保留原有 `/api/v2/` 的语义。
+0.1.0 的[BiglyBT 扩展](BIGLYBT-WEBUI-PLAN.md)覆盖设置、菜单和常见交互。本轮按[原生导航、交互式 SWT 视图与完整窗口控制计划](SWT-RENDERING-PLAN.md)推进，已进入隔离验证。普通页面左侧导航和底部状态栏由 WebUI 原生实现，仅完整控制页隐藏外围栏位，详见[逐项设计](docs/biglybt-native-navigation.md)。扩展沿用 `/api/biglybt/v1/`，保留原有 `/api/v2/` 的语义。
 
 ### 用户补充的设置页要求
 
@@ -39,11 +39,11 @@
 
 ### 实现边界
 
-拟用 Java 和 Maven 构建，宿主依赖仅在编译时提供。插件 JAR 包含 `plugin.properties`、插件类、必要依赖和处理后的 WebUI，构建所需的上游资源保留版本记录、原始许可和第三方声明。发行包从插件项目本身即可构建，不依赖本机的参考目录。
+使用 Java 17、Gradle Wrapper 与 Shadow 构建，宿主依赖仅在编译时提供。项目 group 和 Java 包名统一为 `com.ghostchu.biglybtplug.qbtwebui`。插件 JAR 包含 `plugin.properties`、插件类、必要依赖和处理后的 WebUI，构建所需的上游资源保留版本记录、原始许可和第三方声明。发行包从插件项目本身即可构建，不依赖本机的参考目录。
 
 | 能力 | 优先使用的公开入口 | 需要处理的差异 |
 | --- | --- | --- |
-| 生命周期、监听和配置 | `UnloadablePlugin`、`PluginInterface`、`Tracker.createWebContext`、`TrackerWebPageGenerator`、`PluginConfig` | 独立端口，默认仅本机监听。处理上传、响应头、文件流、重载和资源释放 |
+| 生命周期、监听和配置 | `UnloadablePlugin`、`PluginInterface`、`Javalin`、Jetty HTTP 与 TLS 连接器、`PluginConfig` | 独立端口，默认仅本机监听。处理上传、响应头、文件流、重载和资源释放 |
 | 任务与元数据 | `DownloadManager`、`Download`、`DownloadStats`、`TorrentManager`、`Torrent` | 区分 v1、v2、混合种子、等待元数据和临时任务。统一列表、详情、同步与操作使用的 ID |
 | 文件、Peer 和 Tracker | `DiskManagerFileInfo`、`PeerManager`、`Piece`、`TorrentAnnounceURLList`、`IPFilter` | 停止时部分管理器为空。区分文件跳过和删除，保留 Tracker 分组 |
 | 分类和标签 | `Download.setCategory`、`TorrentAttribute`、`Utilities.getTagManager`、`Download.getTags` | 分类与多标签分别处理。PIF 支持查询和创建标签，既有任务的标签增删需继续核对内部接口 |

@@ -50,3 +50,4 @@ for cpp in sorted((src / "api").glob("*controller.cpp")):
 (dest / "routes.properties").write_text("\n".join(sorted(routes)) + "\n", encoding="utf-8")
 subprocess.run([sys.executable, str(root / "tools/patch-preferences.py")], check=True)
 subprocess.run([sys.executable, str(root / "tools/patch-biglybt.py")], check=True)
+subprocess.run([sys.executable, str(root / "tools/patch-branding.py"), str(repo)], check=True)

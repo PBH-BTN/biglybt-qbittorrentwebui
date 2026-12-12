@@ -11,6 +11,22 @@ window.qBittorrent.BiglyBT = (() => {
             if (child != null) element.append(child);
         return element;
     };
+    // Both standalone links and links embedded in PIF help text use the same
+    // policy. Host strings are never assigned to innerHTML.
+    function helpLink(url, text) {
+        if (!/^https?:\/\//i.test(url || "")) return text;
+        const link = el("a", "", text);
+        link.href = url;
+        if (!link.hostname || link.username || link.password) return text;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        return link;
+    }
+    function helpText(p, key) {
+        const parts = p[key + "Parts"];
+        if (!parts) return [p[key] ?? ""];
+        return parts.map(part => typeof part === "string" ? part : helpLink(part.url, part.text));
+    }
     const button = (label, click, cls = "") => {
         const b = el("button", cls, label);
         b.type = "button";
@@ -206,9 +222,10 @@ window.qBittorrent.BiglyBT = (() => {
     }
 
     // Both config actions and plugin menu items can request confirmation.
-    function ask(title, message, input, ok = tr("Continue", "继续")) {
+    function ask(title, message, input, ok = tr("Continue", "继续"), desktop = false) {
         return new Promise(resolve => {
             const { dialog, body, footer } = modal(title, "bb-prompt");
+            if (desktop) dialog.classList.add("bb-desk-confirm");
             if (message) body.append(el("p", "bb-message", message));
             let control, result = null;
             const submit = () => {
@@ -239,5 +256,5 @@ window.qBittorrent.BiglyBT = (() => {
         });
     }
 
-    return { tr, el, button, icon, field, modal, ask, notice, api, browseButton };
+    return { tr, el, button, icon, field, modal, ask, notice, api, browseButton, helpLink, helpText };
 })();

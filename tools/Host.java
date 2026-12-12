@@ -35,6 +35,14 @@ public final class Host {
         fixture.addBooleanParameter2("fixture.hidden","!Never visible!",true).setVisible(false);
         fixture.addBooleanParameter2("fixture.expert","!Advanced only!",true).setMinimumRequiredUserMode(2);
         fixture.addActionParameter2("!Unsupported fixture!","!Unlisted button!");
+        var help=fixture.addStringParameter2("fixture.help","!Help field!","<a href='https://example.org/'>literal input</a>");
+        help.setSuffixLabelText("<A HREF='https://example.org/suffix'>Units</a>");
+        help.setHintText("See <a href='https://example.org/hint'>example</a>");
+        enabled.addEnabledOnSelection(help);
+        fixture.addLabelParameter2("!First <A HREF=\"https://example.org/?a=1&amp;b=2\" target=\"_blank\">A &amp; B</A>"
+                + "<br>also <a href='https://example.org/#help'>help</a> and <none>!");
+        fixture.addInfoParameter2("!Plain description!", "<a href='file:///example'>local</a> "
+                + "<a href='relative'>relative</a> <a href='javascript:void(0)'>unsupported</a>");
     }
     private static void registerMenus(PluginInterface pi, Path root) {
         var ui=pi.getUIManager();
@@ -87,6 +95,11 @@ public final class Host {
         Path root = Path.of(args[0]).toRealPath();
         if (!root.startsWith(Path.of(".verification").toRealPath()) || !Files.isRegularFile(root.resolve("isolated")))
             throw new IllegalStateException("Expected an isolated test directory");
+        if (root.getFileName().toString().equals("studio")) {
+            var log = new java.io.PrintStream(Files.newOutputStream(root.resolve("studio.log")),true,"UTF-8");
+            System.setOut(log);
+            System.setErr(log);
+        }
         Properties config = new Properties();
         config.put(PluginManager.PR_APP_DIRECTORY,root.resolve("app").toString());
         config.put(PluginManager.PR_USER_DIRECTORY,root.resolve("profile").toString());
@@ -136,6 +149,10 @@ public final class Host {
         var owner=manager.getDefaultPluginInterface();
         registerFixture(owner,root);
         registerMenus(owner,root);
+        if (Set.of("swt","studio","defaults").contains(root.getFileName().toString())) {
+            Class.forName("SwtFixture").getMethod("start",PluginInterface.class,Path.class)
+                    .invoke(null,owner,root); //TODO: Internal usage - optional isolated SWT harness
+        }
         System.out.println("Fixture ready");
         Path cmd = root.resolve("cmd");
         for(int i=0; i<18000; i++) {
@@ -145,6 +162,12 @@ public final class Host {
             String action=Files.readString(cmd).trim();
             Files.delete(cmd);
             if(action.equals("stop")) break;
+            if (action.equals("desktop-defaults") && root.getFileName().toString().equals("defaults")) {
+                for (String key : List.of("desktop.maximum", "desktop.mode", "desktop.forwarding"))
+                    field(m, key).resetToDefault();
+                plugin.getPluginconfig().save();
+                writeResult(root.resolve("result"),"ok");
+            }
             if(action.startsWith("fixture ")) {
                 String op = action.substring(8);
                 if (op.equals("remove")) { fixture.destroy(); fixture=null; }
@@ -164,6 +187,7 @@ public final class Host {
                 var pair=action.split(" ",3);
                 Parameter p=field(m,pair[1]);
                 if(p instanceof IntParameter n) n.setValue(Integer.parseInt(pair[2]));
+                else if(p instanceof IntListParameter n) n.setValue(Integer.parseInt(pair[2]));
                 else if(p instanceof BooleanParameter b) b.setValue(Boolean.parseBoolean(pair[2]));
                 else if(p instanceof StringParameter s) s.setValue(pair[2]);
                 apply(m);

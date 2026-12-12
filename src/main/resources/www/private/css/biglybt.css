@@ -177,6 +177,15 @@ button.bb-x:hover { color: var(--color-text-white); background: var(--color-text
 }
 .bb-param.bb-dirty { border-inline-start-color: var(--color-accent-blue); background: var(--bb-selected); }
 .bb-param .bb-label { text-align: start; overflow-wrap: anywhere; white-space: pre-wrap; }
+.bb-param .bb-info { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.bb-param .bb-label a, .bb-param .bb-info a, .bb-param .bb-suffix a {
+    color: var(--color-text-blue);
+    text-decoration: underline;
+    text-underline-offset: .15em;
+}
+.bb-param a[inert] { color: inherit; text-decoration: none; }
+.bb-param:has(.bb-info:empty) .bb-label { grid-column: 1 / -1; }
+.bb-param:has(.bb-info:empty) .bb-control { display: none; }
 .bb-param.bb-disabled .bb-label, .bb-param.bb-disabled .bb-info { opacity: .65; }
 .bb-param .bb-control { min-width: 0; }
 .bb-param .bb-control input:not([type=checkbox], [type=color]), .bb-control select, .bb-control textarea {

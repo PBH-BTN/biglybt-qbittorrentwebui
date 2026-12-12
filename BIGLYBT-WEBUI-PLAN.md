@@ -1,10 +1,12 @@
 # BiglyBT 设置与菜单扩展
 
-本文记录 0.1.0 的设置和菜单工作。后续 SWT 自绘组件已单独立项，按 [SWT 离屏渲染计划](SWT-RENDERING-PLAN.md) 执行。
+本文记录 0.1.0 的设置和菜单工作。本轮的[原生导航、交互式 SWT 视图与完整窗口控制](SWT-RENDERING-PLAN.md)正在隔离验证。控制页隐藏 WebUI 外围栏位，完整转发主窗口和其他窗口。普通页的[侧边栏和底部状态栏](docs/biglybt-native-navigation.md)必须由 WebUI 原生实现，点击后打开的菜单、视图或窗口可使用 SWT。
 
 本轮为 [qBittorrent 移植](PLAN.md) 新增 BiglyBT 入口，复用现有会话和服务端连接。范围由用户确定为设置、菜单及通用交互。独立统计面板、SWT 绘图、原生复杂窗口见[范围清单](docs/biglybt-views-coverage.md)。不得把原版高级页可精简的约定扩大到 BiglyBT 自身的设置。
 
 本轮六个阶段已经执行。当前可安装版本的[测试记录](docs/verification.md)注明了实测范围。已核对的 50 个设置章节及四类菜单均有可复现清单，暂缓项不计为已实现。
+
+普通页在具备完整控制权限时读取主窗口的真实菜单结构。设置里的帮助链接、底栏通知和动态右键菜单直接由网页呈现。后续交互规则和实测结果见 [SWT 计划](SWT-RENDERING-PLAN.md) 与[验证记录](docs/verification.md)。
 
 ## 工作顺序
 

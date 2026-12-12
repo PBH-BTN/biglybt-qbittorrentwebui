@@ -1,5 +1,41 @@
 # BiglyBT qBittorrent WebUI
 
+一个 BiglyBT 插件，将 qBittorrent v5 的 WebUI 带到 BiglyBT。
+
+使用其它 BT 工具总是念念不忘 qBittorrent 流畅和易用的 WebUI？或者 BiglyBT 只有 GUI 没有 WebUI 导致出门在外手机很难操作？那么这个插件就是你需要的了！
+
+## 特性
+
+* 实现了大部分 qBittorrent 的 WebAPI，在大部分第三方软件都可以作为 qBittorrent 下载器添加
+* 移植了 qBitorrent 简单易用的 WebUI，并在此基础上集成了 BiglyBT 的独特菜单/设置项，甚至是 SWT 组件转发
+* 通过 WebUI 直接控制 BiglyBT 的 GUI，而无需费劲连接 VNC
+
+## 截图
+
+<img width="2559" height="1403" alt="4c89a2851a49eeb5ab1ad611a6f72188" src="https://github.com/user-attachments/assets/6475c95a-aeb2-4376-8d97-6e9f326b578b" />
+
+<img width="2557" height="1395" alt="47ea4fce07020c2bb81aa6322962b9cc" src="https://github.com/user-attachments/assets/89599bfa-84c8-473a-b448-18949594d2f0" />
+
+<img width="2208" height="1327" alt="d8b7f20a895be8cb416e11d7040ae4d6" src="https://github.com/user-attachments/assets/3fc014c5-caa1-46d7-8c01-df6dfa140306" />
+
+<img width="2555" height="1251" alt="7f0a0dbcfbc480fc93a2273b684ccf0c" src="https://github.com/user-attachments/assets/e0a92dd7-e615-4b91-aa8d-034711b2e99f" />
+
+<img width="1739" height="1164" alt="2d6790bd91c06f631922aa576f519397" src="https://github.com/user-attachments/assets/452dd925-48ad-467d-a9e3-9034c8fff53f" />
+
+<img width="2560" height="1407" alt="69f57c28e6287784d052aab33dd5259b" src="https://github.com/user-attachments/assets/cc89c18f-246c-495e-b472-a039b4263e32" />
+
+<img width="628" height="372" alt="f440968478abac2759a451d374ab7e25" src="https://github.com/user-attachments/assets/0c59e27e-2a49-47ef-8d98-3af31ebb22c0" />
+
+## 下载
+
+https://github.com/PBH-BTN/biglybt-qbittorrentwebui/releases
+
+使用此插件时，需要 Java 17 或者更高版本的 Java 运行时启动 BiglyBT。
+
+---
+
+原始 README：
+
 把 qBittorrent 5.3.1 的 WebUI 和 WebAPI 兼容层运行在 BiglyBT 中。种子、文件、速度和连接由当前 BiglyBT 实例管理，无需同时启动 qBittorrent。目标宿主为 BiglyBT 4.2.0.0，Java 17 及以上。
 
 ## 界面预览

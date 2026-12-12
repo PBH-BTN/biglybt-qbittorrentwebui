@@ -2,6 +2,16 @@
 
 把 qBittorrent 5.3.1 的 WebUI 和 WebAPI 兼容层运行在 BiglyBT 中。种子、文件、速度和连接由当前 BiglyBT 实例管理，无需同时启动 qBittorrent。目标宿主为 BiglyBT 4.2.0.0，Java 17 及以上。
 
+## 界面预览
+
+通过顶部的 **BiglyBT → 工具 → BiglyBT 设置** 打开宿主配置。
+
+![中文 WebUI 的 BiglyBT 菜单](docs/images/menu-zh.png)
+
+在左侧选择章节，右侧可以搜索、修改和重置设置。下图展示了传输限速和上传槽位。
+
+![BiglyBT 传输设置与章节树](docs/images/host-settings-zh_CN.png)
+
 ## 安装
 
 1. 关闭要安装插件的 BiglyBT 实例。在用户配置目录的 `plugins` 下创建 `qbtwebui` 文件夹，将发行文件 `qbtwebui_0.1.0.jar` 放入。升级时保留原有的 `state` 目录并更换插件 JAR，避免同时保留多个版本。

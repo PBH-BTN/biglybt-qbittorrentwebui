@@ -1,0 +1,10 @@
+# Local reference checkouts of BiglyBT and qBittorrent
+/.upstream/
+/.deps/
+/target/
+/.idea/
+*.iml
+/.verification/
+__pycache__/
+*.pyc
+/dist/

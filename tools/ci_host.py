@@ -27,7 +27,7 @@ def run(host, work):
     (root / "pass").write_text(secrets.token_hex(24), encoding="ascii")
     settings = {"web_ui_address": "127.0.0.1", "web_ui_port": PORT, "locale": "en"}
     (plugin / "state/settings.json").write_text(json.dumps(settings), encoding="ascii")
-    archive, = (TOOLS.parent / "build/libs").glob("qbtwebui_*.jar")
+    archive = max((TOOLS.parent / "build/libs").glob("qbtwebui_*.jar"), key=lambda p: p.stat().st_mtime_ns)
     shutil.copyfile(archive, plugin / archive.name)
 
     core = host / "BiglyBT.jar"

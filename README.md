@@ -46,7 +46,7 @@
 
 在 [GitHub Actions 的 CI 页面](https://github.com/PBH-BTN/biglybt-qbittorrentwebui/actions/workflows/ci.yml) 打开对应提交的成功运行记录，从 **Artifacts** 下载 `qbtwebui-<提交 SHA>`。解压后可用 `sha256sum -c SHA256SUMS` 核对 JAR，在 Windows 上可用 `Get-FileHash .\qbtwebui_*.jar` 对照校验文件。
 
-1. 关闭要安装插件的 BiglyBT 实例。在用户配置目录的 `plugins` 下创建 `qbtwebui` 文件夹，将发行文件 `qbtwebui_0.1.0.jar` 放入。升级时保留原有的 `state` 目录并更换插件 JAR，避免同时保留多个版本。
+1. 从 BiglyBT 的插件安装向导选择最新的 `qbtwebui_<版本>.jar`，保留原文件名。也可完全退出 BiglyBT 后，在用户配置目录的 `plugins/qbtwebui` 下手动替换 JAR。升级时保留原有的 `state` 目录。若之前覆盖同名 JAR 后提示无法读取 `plugin.properties`，请先完全退出 BiglyBT 再安装新版。
 2. 启动 BiglyBT，在 **工具 → 选项 → 插件 → qBittorrent WebUI** 查看监听状态和本次临时密码。无头实例可查看 qBittorrent WebUI 日志。默认用户为 `admin`，首次未设置密码时临时密码随启动生成。
 3. 访问 [本机 WebUI](http://127.0.0.1:18080/)。通过插件设置输入新密码并应用，或在 WebUI 的选项中修改密码。如有端口冲突，从本机插件设置调整。
 4. 如需远程管理，先配置长期密码，再设置 HTTPS、允许的主机名和监听地址。仅信任实际使用的反向代理。API Key、会话以及可绕过登录的地址都能访问宿主管理功能。保持登录验证、来源校验和点击劫持防护开启。请保护包含配置和 Cookie 的用户目录。
@@ -80,7 +80,7 @@ Copy-Item -LiteralPath 'C:\Program Files\BiglyBT\swt.jar' -Destination .deps/swt
 .\gradlew.bat clean build
 ```
 
-在 Linux 或 macOS 上使用 `./gradlew clean build`。也可用 `-Pbiglybt.jar=<路径>` 和 `-Pswt.jar=<路径>` 指定编译依赖。安装包输出到 `build/libs/qbtwebui_0.1.0.jar`。构建会检查插件入口、语言包、WebUI 资源和依赖隔离。集成测试单独运行，见[验证记录](docs/verification.md)。
+在 Linux 或 macOS 上使用 `./gradlew clean build`。也可用 `-Pbiglybt.jar=<路径>` 和 `-Pswt.jar=<路径>` 指定编译依赖。安装包输出到 `build/libs/qbtwebui_<版本>.jar`。Gradle 将 UTC 构建时间追加到基础版本号，格式为 `0.1.1.yyyyMMdd.HHmmss`，同时写入文件名和包内 `plugin.properties`。这样升级时宿主会使用新的 JAR 路径。构建会检查插件入口、语言包、WebUI 资源和依赖隔离。集成测试单独运行，见[验证记录](docs/verification.md)。
 
 Gradle 的 `group` 与 Java 包名均为 `com.ghostchu.biglybtplug.qbtwebui`。插件 ID 仍为 `qbtwebui`。宿主和 SWT 仅在编译时使用，Gson 随插件重定位。构建使用仓库内的 WebUI 资源，无需克隆上游。
 

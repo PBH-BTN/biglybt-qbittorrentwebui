@@ -10,7 +10,9 @@ $root = Join-Path (Get-Location) ".verification/$Name"
 if ((Test-Path -LiteralPath $root) -and !(Test-Path -LiteralPath "$root/isolated")) {
     throw "Expected an empty or isolated profile directory"
 }
-$jar = (Resolve-Path "build/libs/qbtwebui_0.1.0.jar").Path
+$jar = Get-ChildItem -LiteralPath "build/libs" -Filter "qbtwebui_*.jar" -File |
+    Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1
+if (!$jar) { throw "Build the plugin with Gradle first" }
 $hostJar = (Resolve-Path ".deps/host.jar").Path
 $cli = (Resolve-Path "$BiglyBT/commons-cli.jar").Path
 $plug = "$root/profile/plugins/qbtwebui"
@@ -24,7 +26,7 @@ if (!(Test-Path "$plug/state/settings.json")) {
     $json = @{web_ui_port = $ports[$Name]; locale = $language; web_ui_address = "127.0.0.1"} | ConvertTo-Json
     Set-Content -LiteralPath "$plug/state/settings.json" -Value $json -Encoding ascii
 }
-Copy-Item -LiteralPath $jar -Destination "$plug/qbtwebui_0.1.0.jar" -Force
+Copy-Item -LiteralPath $jar.FullName -Destination $plug -Force
 $sources = @("tools/Host.java")
 if ($Name -in "swt","studio","defaults") {
     $hostJar += ";" + (Resolve-Path ".deps/swt.jar").Path

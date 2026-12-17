@@ -96,9 +96,9 @@ body:has(> #biglyDesktop) > :is(#desktop, #desktopFooterWrapper, .mocha, .mochaO
     justify-content: center;
     align-items: center;
     background: var(--color-background-popup);
-    overflow: auto;
 }
-.bb-swt-holder { width: 100%; height: 220px; }
+.bb-swt-holder { width: 100%; height: 220px; overflow: auto; }
+.bb-swt-holder:has(> .bb-swt-picture) { overflow: hidden; }
 :is(.bb-desk-dialog, .bb-desk-body) .bb-swt-holder { height: 100%; }
 .bb-swt-picture {
     position: relative;
@@ -212,6 +212,7 @@ body:has(> #biglyDesktop) > :is(#desktop, #desktopFooterWrapper, .mocha, .mochaO
 .bb-desk-access.bb-owned::before { background: var(--color-text-green, #239865); }
 .bb-desk-viewport {
     position: relative;
+    display: flex;
     flex: 1;
     min-width: 0;
     isolation: isolate;
@@ -225,7 +226,11 @@ body:has(> #biglyDesktop) > :is(#desktop, #desktopFooterWrapper, .mocha, .mochaO
     display: grid;
     place-content: center;
 }
-.bb-desk-canvas { position: relative; }
+.bb-desk-canvas {
+    position: relative;
+    flex: none;
+    margin: auto;
+}
 .bb-desk-tasks { flex: 1 1 0; padding-inline: 4px; }
 .bb-desk-tasks button {
     text-overflow: ellipsis;

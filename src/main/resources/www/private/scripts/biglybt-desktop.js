@@ -1202,6 +1202,8 @@ window.qBittorrent.BiglyDesktop = (() => {
         }
 
         // Zoom only affects browser geometry. Drag commits use the original SWT units.
+        // Measure the viewport border box rather than clientWidth/clientHeight so
+        // scrollbars can never feed back into fit-to-view scaling and oscillate.
         function layout() {
             if (grabbing || stopped) return;
             const visible = [...windows.values()].filter(win => !win.data.minimized);
@@ -1209,11 +1211,15 @@ window.qBittorrent.BiglyDesktop = (() => {
                 canvas.style.width = canvas.style.height = "";
                 return;
             }
+            const rect = viewport.getBoundingClientRect();
+            const viewW = Math.floor(rect.width);
+            const viewH = Math.floor(rect.height);
+            if (viewW <= 0 || viewH <= 0) return;
             const minX = Math.min(...visible.map(w => w.data.x));
             const minY = Math.min(...visible.map(w => w.data.y));
-            const width = Math.max(...visible.map(w => w.data.x + w.data.width)) - minX;
-            const availableW = Math.max(120, viewport.clientWidth - 8);
-            const availableH = Math.max(100, viewport.clientHeight - 8);
+            const width = Math.max(1, Math.max(...visible.map(w => w.data.x + w.data.width)) - minX);
+            const availableW = Math.max(120, viewW - 8);
+            const availableH = Math.max(100, viewH - 8);
             // The host reports outer bounds. The HTML title and optional menu
             // stay at native CSS height even when the SWT area is scaled.
             const metrics = visible.map(({ data: w, node }) => {
@@ -1222,24 +1228,30 @@ window.qBittorrent.BiglyDesktop = (() => {
                 return { node, w, trim, body: Math.max(1, w.height - trim) };
             });
             const fit = Math.min(availableW / width, ...metrics.map(({ w, body, trim }) =>
-                (availableH - trim) / (w.y - minY + body)));
-            scale = Number(zoom.value) || fit;
-            const height = Math.max(...metrics.map(({ w, body, trim }) => (w.y - minY + body) * scale + trim));
-            const x = 4 + Math.max(0, (availableW - width * scale) / 2);
-            const y = 4 + Math.max(0, (availableH - height) / 2);
-            canvas.style.width = Math.ceil(width * scale + x + 4) + "px";
-            canvas.style.height = Math.ceil(height + y + 4) + "px";
+                Math.max(1, availableH - trim) / (w.y - minY + body)));
+            const fixed = Number(zoom.value);
+            scale = fixed || fit;
+            const snap = fixed ? Math.round : Math.floor;
+            let maxRight = 0, maxBottom = 0;
             for (const { w, node, body, trim } of metrics) {
+                const left = 4 + snap((w.x - minX) * scale);
+                const top = 4 + snap((w.y - minY) * scale);
+                const boxW = Math.max(140, snap(w.width * scale));
+                const boxH = Math.max(70, snap(body * scale) + trim);
+                maxRight = Math.max(maxRight, left + boxW);
+                maxBottom = Math.max(maxBottom, top + boxH);
                 Object.assign(node.style, {
-                    left: Math.round(x + (w.x - minX) * scale) + "px",
-                    top: Math.round(y + (w.y - minY) * scale) + "px",
-                    width: Math.max(140, Math.round(w.width * scale)) + "px",
-                    height: Math.max(70, Math.round(body * scale) + trim) + "px"
+                    left: left + "px",
+                    top: top + "px",
+                    width: boxW + "px",
+                    height: boxH + "px"
                 });
             }
+            canvas.style.width = (maxRight + 4) + "px";
+            canvas.style.height = (maxBottom + 4) + "px";
         }
         const observer = new ResizeObserver(layout);
-        observer.observe(viewport);
+        observer.observe(viewport, { box: "border-box" });
         zoom.addEventListener("change", layout);
         function raise(win, reveal = false) {
             if (win.data.blocked) return;

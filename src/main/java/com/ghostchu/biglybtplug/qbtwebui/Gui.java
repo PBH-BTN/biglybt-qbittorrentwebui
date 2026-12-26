@@ -34,6 +34,7 @@ final class Gui {
         ActionParameter reload = model.addActionParameter2(label("Discard unsaved edits","放弃未保存修改"),label("Reload","重新读取"));
         temporary = model.addInfoParameter2(label("Temporary login password","本次启动的临时登录密码"),"");
         temporary.setTextSelectable(true);
+        model.addBooleanParameter2(GitHubReleaseUpdater.CONFIG_AUTO_UPDATE, label("Check for updates automatically","自动检查更新"), true);
         tabs = model.createTabFolder();
         c.desktop.bind(model,tabs,zh);
         List<Parameter> more = new ArrayList<>();

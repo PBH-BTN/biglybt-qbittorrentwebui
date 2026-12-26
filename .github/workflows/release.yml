@@ -1,0 +1,84 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Check WebUI assets and test scripts
+        run: |
+          python3 -m compileall -q tools
+          for source in tools/biglybt/*.js; do
+            node --check "$source"
+            cmp "$source" "src/main/resources/www/private/scripts/$(basename "$source")"
+          done
+          for source in tools/biglybt/*.css; do
+            cmp "$source" "src/main/resources/www/private/css/$(basename "$source")"
+          done
+
+      - name: Verify and extract BiglyBT 4.2.0.0
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --silent --show-error --retry 3 -o biglybt.tar.gz \
+            https://github.com/BiglySoftware/BiglyBT/releases/download/v4.2.0.0/GitHub_BiglyBT_unix.tar.gz
+          echo '908f7a66523f05672a4507ca3dda20f26e8036afe57b6fda428681c4c75f181a  biglybt.tar.gz' | sha256sum --check
+          tar -xzf biglybt.tar.gz biglybt/BiglyBT.jar biglybt/commons-cli.jar biglybt/swt/J17/swt-x86_64.jar
+
+      - name: Build and verify the installable plugin
+        run: |
+          ./gradlew --no-daemon --console=plain clean build \
+            "-Pbiglybt.jar=$RUNNER_TEMP/biglybt/BiglyBT.jar" \
+            "-Pswt.jar=$RUNNER_TEMP/biglybt/swt/J17/swt-x86_64.jar"
+
+      - name: Test the packaged plugin in an isolated BiglyBT host
+        run: python3 tools/ci_host.py "$RUNNER_TEMP/biglybt"
+
+      - name: Generate update manifest and SHA-256 checksums
+        working-directory: build/libs
+        run: |
+          JAR_NAME="$(ls -1 qbtwebui_*.jar | head -n 1)"
+          VERSION="${JAR_NAME#qbtwebui_}"
+          VERSION="${VERSION%.jar}"
+          cat > update-manifest.json <<EOF
+          {
+            "pluginId": "qbtwebui",
+            "version": "${VERSION}",
+            "jarFile": "${JAR_NAME}",
+            "minBiglyBTVersion": "4.0.0.0",
+            "maxBiglyBTVersion": "",
+            "minJavaVersion": 17
+          }
+          EOF
+          sha256sum "$JAR_NAME" update-manifest.json > SHA256SUMS
+
+      - name: Upload assets to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release upload "$RELEASE_TAG" \
+            build/libs/qbtwebui_*.jar \
+            build/libs/update-manifest.json \
+            build/libs/SHA256SUMS \
+            --clobber

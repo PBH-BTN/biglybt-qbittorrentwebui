@@ -5,9 +5,12 @@ import com.biglybt.pif.*;
 public final class WebPlugin implements UnloadablePlugin, PluginListener {
     private Context context;
     private PluginInterface pi;
+    private GitHubReleaseUpdater updater;
 
     @Override public void initialize(PluginInterface pi) {
         this.pi = pi;
+        this.updater = new GitHubReleaseUpdater(pi);
+        pi.getUpdateManager().registerUpdatableComponent(updater, false);
         pi.addListener(this);
     }
 
@@ -22,6 +25,10 @@ public final class WebPlugin implements UnloadablePlugin, PluginListener {
     }
 
     @Override public synchronized void unload() {
+        if (updater != null) {
+            updater.unload();
+            updater = null;
+        }
         if (pi != null) pi.removeListener(this);
         pi = null;
         if (context != null) context.close();
